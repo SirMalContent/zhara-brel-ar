@@ -1,182 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Z'hara B'rel</title>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .container {
-            background: white;
-            border-radius: 24px;
-            padding: 30px;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        
-        h1 {
-            font-size: 32px;
-            color: #1e3a8a;
-            margin-bottom: 8px;
-            text-align: center;
-            font-weight: 700;
-        }
-        
-        .subtitle {
-            color: #64748b;
-            text-align: center;
-            margin-bottom: 24px;
-            font-size: 16px;
-        }
-        
-        model-viewer {
-            width: 100%;
-            height: 500px;
-            background-color: #f8fafc;
-            border-radius: 16px;
-        }
-        
-        .instructions {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            padding: 16px 20px;
-            margin-top: 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #1e40af;
-            line-height: 1.6;
-        }
-        
-        .instructions strong {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 15px;
-            color: #1e3a8a;
-        }
-        
-        .ar-icon {
-            text-align: center;
-            margin-top: 16px;
-            color: #64748b;
-            font-size: 13px;
-        }
-        
-        @media (max-width: 640px) {
-            model-viewer {
-                height: 400px;
-            }
-            
-            h1 {
-                font-size: 28px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Z'hara B'rel</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2HCLY0FD98"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-2HCLY0FD98', {
+  page_title: 'Zhara Brel',
+  page_path: '/zhara-brel-ar/'
+});
+</script>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: system-ui, sans-serif;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container {
+    background:#fff;
+    border-radius:24px;
+    padding:30px;
+    max-width:600px;
+    width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+h1 {
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:8px;
+}
+
+.subtitle {
+    text-align:center;
+    color:#64748b;
+    margin-bottom:24px;
+}
+
+model-viewer {
+    width:100%;
+    height:500px;
+    background:#f8fafc;
+    border-radius:16px;
+}
+
+.instructions {
+    background:#eff6ff;
+    border-left:4px solid #3b82f6;
+    padding:16px 20px;
+    margin-top:20px;
+    border-radius:8px;
+    font-size:14px;
+    color:#1e40af;
+}
+
+.instructions strong {
+    display:block;
+    margin-bottom:8px;
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Z'hara B'rel</h1>
-        <p class="subtitle">Tap and drag to rotate • Pinch to zoom</p>
-        
-        <model-viewer
-            src="zhara-brel.glb"
-            camera-controls
-            touch-action="pan-y"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            ar-placement="floor"
-            shadow-intensity="1"
-            shadow-softness="1"
-            exposure="1"
-            autoplay
-            animation-name="*"
-            camera-orbit="0deg 90deg 2m"
-            min-camera-orbit="auto auto 1m"
-            max-camera-orbit="auto auto 4m"
-            alt="Z'hara B'rel - 6'7 animated character"
-        >
-            <button slot="ar-button" style="
-                background: #3b82f6;
-                color: white;
-                border: none;
-                border-radius: 12px;
-                padding: 14px 28px;
-                font-size: 16px;
-                font-weight: 600;
-                cursor: pointer;
-                position: absolute;
-                bottom: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-                display: flex;
-                align-items: center;
-                gap: 8px;
-            ">
-                <span style="font-size: 20px;">📱</span>
-                View in Your Space
-            </button>
-        </model-viewer>
-        
-        <div class="instructions">
-            <strong>View in Augmented Reality:</strong>
-            Tap "View in Your Space" to place Z'hara B'rel in your real environment. Point your camera at the floor and tap to position him at life-size (6'7).
-            <br><br>
-            <strong>Controls:</strong>
-            Rotate with one finger • Zoom with two fingers • Tap floor to move him around
-        </div>
-        
-        <p class="ar-icon">
-            Works on iOS (Safari) and Android (Chrome)
-        </p>
+<div class="container">
+    <h1>Z'hara B'rel</h1>
+    <p class="subtitle">Rotate and resize before entering AR</p>
+
+    <model-viewer
+        id="mv"
+        src="zhara-brel.glb"
+        camera-controls
+        touch-action="pan-y"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-placement="floor"
+        autoplay
+        shadow-intensity="1"
+        shadow-softness="1"
+        exposure="1"
+        camera-orbit="0deg 90deg 2m"
+        min-camera-orbit="auto auto 1m"
+        max-camera-orbit="auto auto 4m"
+        alt="Z'hara B'rel – 6'7 animated character">
+
+        <button id="arBtn" slot="ar-button" style="
+            background:#3b82f6;
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            padding:14px 28px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            position:absolute;
+            bottom:20px;
+            left:50%;
+            transform:translateX(-50%);
+        ">
+            📱 View in Your Space
+        </button>
+    </model-viewer>
+
+    <div class="instructions">
+        <strong>Before AR:</strong>
+        Rotate and resize the character until it looks right.
+        <br><br>
+        <strong>View in AR:</strong>
+        Tap “View in Your Space” to place the character. Use two fingers to resize and move around physically to view from different angles.
     </div>
-    
-    <script>
-        // Wait for model-viewer to load
-        const modelViewer = document.querySelector('model-viewer');
-        
-        // Set real-world scale and animation speed
-        modelViewer.addEventListener('load', () => {
-            // Scale set to 1.0 for proper life-size (6'7)
-            const scale = 1.0;
-            modelViewer.scale = `${scale} ${scale} ${scale}`;
-            
-            // Control animation speed (0.5 = half speed, 1.0 = normal, 2.0 = double speed)
-            const animations = modelViewer.availableAnimations;
-            if (animations && animations.length > 0) {
-                modelViewer.animationName = animations[0];
-                modelViewer.timeScale = 0.5; // Slow down to 50% speed (half speed)
-            }
-            
-            console.log('Model loaded and scaled to:', scale);
-            console.log('Available animations:', animations);
+</div>
+
+<script>
+const mv = document.getElementById('mv');
+const arBtn = document.getElementById('arBtn');
+let activeAnimation = null;
+
+mv.addEventListener('load', () => {
+    mv.scale = '1 1 1';
+
+    const anims = mv.availableAnimations;
+    if (anims.length) {
+        activeAnimation = anims[0];
+        mv.animationName = activeAnimation;
+        mv.timeScale = 1.0;
+    }
+});
+
+// Restart animation when AR begins
+mv.addEventListener('ar-status', e => {
+    if (e.detail.status === 'session-started' && activeAnimation) {
+        mv.animationName = activeAnimation;
+        mv.play();
+    }
+});
+
+// Track AR button clicks
+arBtn.addEventListener('click', () => {
+    if (window.gtag) {
+        gtag('event', 'ar_launch', {
+            character: 'Z'hara B'rel',
+            folder: 'zhara-brel-ar'
         });
-        
-        // Force interaction mode for AR
-        modelViewer.addEventListener('ar-status', (event) => {
-            if (event.detail.status === 'session-started') {
-                console.log('AR session started');
-                // Try to enable translation in AR
-                modelViewer.interactionPrompt = 'auto';
-            }
-        });
-    </script>
+    }
+});
+</script>
 </body>
 </html>
